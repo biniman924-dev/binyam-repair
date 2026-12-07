@@ -1,0 +1,966 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Binyam Electronics</title>
+<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+Ethiopic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap">
+<style>
+/* Layout: sticky white header, deep-blue hero, alternating white / pale-blue bands, one booking card at the centre. */
+:root{
+  --navy:#0A2A66;
+  --blue:#1456D8;
+  --blue-d:#0F44B0;
+  --sky:#EAF1FE;
+  --sky-2:#F5F8FE;
+  --ink:#0F1B33;
+  --muted:#51607A;
+  --line:#D5E0F2;
+  --white:#FFFFFF;
+  --wa:#0E7C41;
+  --err:#B3261E;
+  --font-d:'Plus Jakarta Sans','Noto Sans Ethiopic',system-ui,sans-serif;
+  --font-b:'Inter','Noto Sans Ethiopic',system-ui,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--white);color:var(--ink);font-family:var(--font-b);font-size:16px;line-height:1.6;-webkit-text-size-adjust:100%}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--white);z-index:30}
+h1,h2,h3{font-family:var(--font-d);text-wrap:balance;margin:0;line-height:1.2;color:var(--navy)}
+p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+/* header */
+.hdr{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;background:var(--white);border-bottom:1px solid var(--line)}
+.hdr .wrap{display:flex;align-items:center;gap:16px;min-height:64px;padding-block:8px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0;flex:1}
+.logo{flex:none;width:40px;height:40px;border-radius:10px;background:var(--blue);display:grid;place-items:center}
+.brand-t{min-width:0;line-height:1.2}
+.brand-t strong{display:block;font-family:var(--font-d);font-size:17px;color:var(--navy)}
+.brand-t span{display:block;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nav{display:none;gap:4px}
+.nav button{background:none;border:0;padding:8px 12px;border-radius:8px;cursor:pointer;font-weight:500;color:var(--ink)}
+.nav button:hover{background:var(--sky)}
+.lang{display:flex;border:1px solid var(--line);border-radius:10px;padding:2px;background:var(--sky-2);flex:none}
+.lang button{border:0;background:none;padding:6px 12px;border-radius:8px;cursor:pointer;font-weight:600;font-size:14px;color:var(--muted);min-height:34px}
+.lang button[aria-pressed="true"]{background:var(--blue);color:var(--white)}
+@media(min-width:900px){.nav{display:flex}}
+@media(max-width:560px){.hdr .wrap{gap:10px}.brand-t span{display:none}.brand-t strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lang button{padding:6px 8px;font-size:13px}}
+@media(max-width:380px){.brand-t{display:none}}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 20px;border-radius:10px;border:1px solid transparent;font-weight:600;font-size:16px;cursor:pointer;text-decoration:none;text-align:center}
+.btn-primary{background:var(--white);color:var(--navy)}
+.btn-primary:hover{background:var(--sky)}
+.btn-blue{background:var(--blue);color:var(--white)}
+.btn-blue:hover{background:var(--blue-d)}
+.btn-ghost{background:transparent;color:var(--white);border-color:rgba(255,255,255,.5)}
+.btn-ghost:hover{background:rgba(255,255,255,.12)}
+.btn-line{background:var(--white);color:var(--navy);border-color:var(--line)}
+.btn-line:hover{border-color:var(--blue)}
+.btn-wa{background:var(--wa);color:var(--white)}
+.btn-wa:hover{background:#0B6636}
+
+/* hero */
+.hero{background:linear-gradient(160deg,var(--navy) 0%,#123F9E 60%,var(--blue) 100%);color:var(--white);position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:40px 40px;mask-image:linear-gradient(120deg,transparent 30%,#000);-webkit-mask-image:linear-gradient(120deg,transparent 30%,#000);pointer-events:none}
+.hero .wrap{position:relative;z-index:1;display:grid;gap:32px;padding-block:48px 56px}
+.hero h1{color:var(--white);font-size:clamp(28px,6vw,46px);font-weight:800;letter-spacing:-.01em}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:#CFE0FF;margin-bottom:14px}
+.hero p.lead{margin-top:16px;font-size:18px;color:#DCE8FF;max-width:56ch}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.facts{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:14px;padding:20px;display:grid;gap:14px;align-content:start}
+.facts div{display:flex;gap:12px;align-items:flex-start;font-weight:500}
+.facts svg{flex:none;margin-top:3px}
+@media(min-width:900px){.hero .wrap{grid-template-columns:1.4fr 1fr;align-items:center;padding-block:72px 80px}}
+
+/* sections */
+.band{padding-block:56px}
+.band.alt{background:var(--sky-2);border-block:1px solid var(--line)}
+section[id]{scroll-margin-top:76px}
+.sec-h{display:grid;gap:8px;margin-bottom:28px;max-width:62ch}
+.sec-h h2{font-size:clamp(24px,4vw,34px);font-weight:800}
+.sec-h p{color:var(--muted)}
+
+/* services */
+.grid{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:420px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:760px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:1040px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.card{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:12px;text-align:left;min-width:0}
+button.card{cursor:pointer}
+button.card:hover{border-color:var(--blue);box-shadow:0 6px 18px rgba(20,86,216,.12)}
+.ico{width:46px;height:46px;border-radius:10px;background:var(--sky);display:grid;place-items:center;flex:none}
+.card h3{font-size:17px;font-weight:700}
+.card p{font-size:14px;color:var(--muted)}
+.card .go{margin-top:auto;font-size:14px;font-weight:600;color:var(--blue)}
+.card.cta{background:var(--blue);border-color:var(--blue);color:var(--white)}
+.card.cta h3,.card.cta p{color:var(--white)}
+.card.cta p{opacity:.9}
+.card.cta .ico{background:rgba(255,255,255,.18)}
+a.card{text-decoration:none;color:inherit}
+a.card.cta:hover{background:var(--blue-d)}
+
+/* repair options */
+.opts{display:grid;gap:16px}
+@media(min-width:760px){.opts{grid-template-columns:1fr 1fr}}
+.opt{background:var(--white);border:2px solid var(--line);border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:14px}
+.opt[data-on="true"]{border-color:var(--blue);box-shadow:0 0 0 4px rgba(20,86,216,.1)}
+.opt h3{font-size:22px;font-weight:800}
+.opt p{color:var(--muted)}
+.opt .top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.badge{font-size:12px;font-weight:700;background:var(--blue);color:var(--white);padding:3px 10px;border-radius:99px}
+.opt .btn{margin-top:auto}
+
+/* steps */
+.steps{display:grid;gap:14px;margin-top:36px}
+@media(min-width:760px){.steps{grid-template-columns:repeat(3,1fr)}}
+.step{display:flex;gap:14px;align-items:flex-start}
+.step b{flex:none;width:34px;height:34px;border-radius:50%;background:var(--navy);color:var(--white);display:grid;place-items:center;font-family:var(--font-d)}
+.step span{padding-top:4px;font-weight:600;color:var(--navy)}
+
+/* booking */
+.book{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 10px 30px rgba(10,42,102,.08)}
+@media(min-width:640px){.book{padding:32px}}
+.form{display:grid;gap:18px}
+@media(min-width:640px){.form{grid-template-columns:1fr 1fr}.form .full{grid-column:1/-1}}
+.fld{display:grid;gap:6px;min-width:0}
+.fld label,.fld .lbl{font-weight:600;font-size:14px;color:var(--navy)}
+.inp{width:100%;min-height:48px;padding:10px 12px;border:1px solid #B7C6E2;border-radius:10px;background:var(--white);font-size:16px}
+textarea.inp{min-height:110px;resize:vertical}
+.inp:focus{border-color:var(--blue);outline:3px solid rgba(20,86,216,.25);outline-offset:0}
+.inp[aria-invalid="true"]{border-color:var(--err)}
+.msg{font-size:13px;color:var(--err);font-weight:500}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.seg label{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:8px 12px;border:1px solid #B7C6E2;border-radius:10px;cursor:pointer;font-weight:600;color:var(--ink);text-align:center}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label:has(input:checked){background:var(--sky);border-color:var(--blue);color:var(--navy)}
+.seg label:has(input:focus-visible){outline:3px solid var(--blue);outline-offset:2px}
+.sum{display:grid;gap:0;margin:20px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.sum div{display:grid;gap:2px;padding:12px 16px;border-bottom:1px solid var(--line);min-width:0}
+.sum div:last-child{border-bottom:0}
+.sum dt{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.sum dd{margin:0;overflow-wrap:anywhere}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+.note{margin-top:14px;font-size:14px;color:var(--muted)}
+
+/* contact + footer */
+.contact{display:grid;gap:16px}
+@media(min-width:760px){.contact{grid-template-columns:repeat(2,1fr)}}
+.ci{display:flex;gap:14px;align-items:flex-start;background:var(--white);border:1px solid var(--line);border-radius:12px;padding:18px}
+.ci small{display:block;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.ci strong{display:block;font-size:18px;color:var(--navy);overflow-wrap:anywhere}
+.ci .btn{margin-top:10px;min-height:42px;padding:6px 16px}
+.ftr{background:var(--navy);color:#CFE0FF;padding-block:24px;font-size:14px}
+
+/* admin dashboard + saving states */
+.sm{min-height:40px;padding:6px 14px;font-size:14px}
+.row{align-items:center}
+.adm-bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:20px}
+.adm-bar h2{font-size:clamp(22px,4vw,32px);font-weight:800}
+.chip-row{display:flex;flex-wrap:wrap;gap:8px}
+.stat{border:1px solid var(--line);background:var(--white);border-radius:10px;padding:8px 12px;cursor:pointer;display:flex;gap:8px;align-items:baseline;font-weight:600;color:var(--navy);min-height:42px}
+.stat[aria-pressed="true"]{border-color:var(--blue);background:var(--sky)}
+.stat b{font-size:18px;font-variant-numeric:tabular-nums}
+.filters{display:grid;gap:10px;margin:16px 0}
+@media(min-width:760px){.filters{grid-template-columns:2fr 1fr 1fr 1fr auto}}
+.adm-grid{display:grid;gap:16px;align-items:start}
+@media(min-width:960px){.adm-grid{grid-template-columns:1fr 1fr}.back-btn{display:none}}
+@media(max-width:959px){.adm-grid.has-sel .adm-list{display:none}.adm-grid:not(.has-sel) .adm-detail{display:none}}
+.back-btn{margin-bottom:12px}
+.count{font-size:14px;color:var(--muted);margin-bottom:10px}
+.list{display:grid;gap:10px}
+.req{display:grid;gap:4px;text-align:left;width:100%;background:var(--white);border:1px solid var(--line);border-radius:12px;padding:14px 16px;cursor:pointer;min-width:0}
+.req:hover{border-color:var(--blue)}
+.req[aria-current="true"]{border-color:var(--blue);box-shadow:0 0 0 3px rgba(20,86,216,.12)}
+.req .r1{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.req strong{color:var(--navy);overflow-wrap:anywhere}
+.req small{color:var(--muted);font-size:13px;overflow-wrap:anywhere}
+.pill{display:inline-block;padding:2px 10px;border-radius:99px;font-size:12px;font-weight:700;white-space:nowrap}
+.p-pending{background:#FFF3D6;color:#7A4E00}
+.p-accepted{background:var(--sky);color:var(--blue-d)}
+.p-in_progress{background:#E8E8FF;color:#3A3AA8}
+.p-completed{background:#DDF5E6;color:#0B6636}
+.p-delivered{background:#E4EAF3;color:#3D4B66}
+.panel{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:20px;min-width:0}
+.panel.muted{color:var(--muted)}
+.panel h3{font-size:20px;font-weight:800;letter-spacing:.03em}
+.panel .head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}
+.stack{display:grid;gap:14px;margin-top:18px}
+.toast{position:fixed;left:max(16px,env(safe-area-inset-left,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:60;background:var(--navy);color:var(--white);padding:12px 18px;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.25);max-width:calc(100vw - 32px)}
+.toast.bad{background:var(--err)}
+.alert{border:1px solid #F0B7B3;background:#FDECEA;color:#7A1B14;border-radius:10px;padding:12px 16px;display:grid;gap:6px;justify-items:start}
+.info{border:1px solid var(--line);background:var(--sky);color:var(--navy);border-radius:10px;padding:12px 16px;font-size:14px}
+.adm-btn{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 12px;border:1px solid var(--line);border-radius:10px;background:var(--white);color:var(--navy);font-weight:600;font-size:14px;cursor:pointer;flex:none}
+.adm-btn:hover{border-color:var(--blue);background:var(--sky)}
+@media(max-width:560px){.adm-btn span{display:none}.adm-btn{padding:6px 10px}}
+.login-h{display:flex;gap:12px;align-items:center}
+.login-h h3{margin:0}
+.chk{display:flex;gap:8px;align-items:center;font-size:14px;font-weight:500;cursor:pointer;min-height:32px}
+.chk input{width:18px;height:18px;flex:none}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.ftr .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
+.ftr-link{background:none;border:1px solid rgba(255,255,255,.35);color:#CFE0FF;border-radius:8px;padding:6px 12px;cursor:pointer;display:inline-flex;gap:6px;align-items:center;font-size:14px;min-height:36px}
+.ftr-link:hover{background:rgba(255,255,255,.1)}
+.ref{font-family:var(--font-d);font-size:28px;font-weight:800;color:var(--blue);letter-spacing:.04em;overflow-wrap:anywhere}
+.login{max-width:420px}
+.hint{font-size:13px;color:var(--muted)}
+
+/* floating whatsapp */
+.fab{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:50;display:flex;align-items:center;gap:8px;background:var(--wa);color:var(--white);text-decoration:none;font-weight:600;padding:12px 18px;border-radius:99px;box-shadow:0 8px 24px rgba(0,0,0,.25);min-height:48px}
+.fab:hover{background:#0B6636}
+@media(max-width:480px){.fab span{display:none}.fab{padding:14px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+
+<div id="root"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script>
+(function(){
+const {useState,useEffect} = React;
+const h = React.createElement;
+
+/* ---- Replace with the shop's real WhatsApp number (digits only, with country code) ---- */
+const WA_NUMBER = "251914805546";
+const WA_DISPLAY = "+251 91 480 5546";
+
+const SERVICES = [
+  {id:"tv",icon:"tv",en:"TV Repair",am:"የቴሌቪዥን ጥገና",
+   dEn:"Screen, power, backlight and sound faults",dAm:"የስክሪን፣ የኃይል፣ የብርሃንና የድምፅ ችግሮች"},
+  {id:"printer",icon:"printer",en:"Printer Repair",am:"የፕሪንተር ጥገና",
+   dEn:"Paper jams, print quality, cartridge and driver issues",dAm:"የወረቀት መቀርቀር፣ የህትመት ጥራትና የካርትሪጅ ችግሮች"},
+  {id:"copier",icon:"copier",en:"Photocopier Repair",am:"የፎቶ ኮፒ ማሽን ጥገና",
+   dEn:"Drum, toner, paper feed and copy quality",dAm:"የድረም፣ የቶነርና የኮፒ ጥራት ጥገና"},
+  {id:"computer",icon:"computer",en:"Computer Repair",am:"የኮምፒውተር ጥገና",
+   dEn:"Hardware faults, Windows, virus removal, upgrades",dAm:"የሃርድዌር ችግር፣ ዊንዶውስ ጭነት፣ ቫይረስ ማጽዳትና ማሻሻያ"},
+  {id:"laptop",icon:"laptop",en:"Laptop Repair",am:"የላፕቶፕ ጥገና",
+   dEn:"Screen, battery, keyboard, charging and slow performance",dAm:"ስክሪን፣ ባትሪ፣ ኪቦርድ፣ ቻርጅና ዝግተኛ አሠራር"},
+  {id:"fridge",icon:"fridge",en:"Refrigerator Repair",am:"የማቀዝቀዣ ጥገና",
+   dEn:"Not cooling, noisy compressor, gas and thermostat",dAm:"አለመቀዝቀዝ፣ የኮምፕረሰር ጫጫታ፣ ጋዝና ቴርሞስታት"},
+  {id:"washer",icon:"washer",en:"Washing Machine Repair",am:"የልብስ ማጠቢያ ማሽን ጥገና",
+   dEn:"Drum, pump, leaks and control board faults",dAm:"የከበሮ፣ የፓምፕ፣ የውሃ መፍሰስና የቁጥጥር ቦርድ ችግሮች"},
+  {id:"oven",icon:"oven",en:"Oven Repair",am:"የምድጃ ጥገና",
+   dEn:"Heating elements, thermostat and control faults",dAm:"የማሞቂያ ክር፣ ቴርሞስታትና የቁጥጥር ችግሮች"},
+  {id:"solar",icon:"solar",en:"Solar Repair",am:"የሶላር ጥገና",
+   dEn:"Panels, inverter, charge controller and battery checks",dAm:"ፓነል፣ ኢንቨርተር፣ ቻርጅ ኮንትሮለርና ባትሪ ምርመራ"},
+  {id:"cctv",icon:"cctv",en:"CCTV Repair",am:"የሲሲቲቪ ጥገና",
+   dEn:"Cameras, DVR/NVR, cabling and remote viewing",dAm:"ካሜራ፣ ዲቪአር፣ ገመድና የርቀት መከታተያ"},
+  {id:"network",icon:"network",en:"Networking Repair",am:"የኔትወርክ ጥገና",
+   dEn:"Wi-Fi, routers, LAN cabling and office networks",dAm:"ዋይፋይ፣ ራውተር፣ የLAN ገመድና የቢሮ ኔትወርክ"}
+];
+
+/* ---- Tigrinya (ትግርኛ) service names and descriptions ---- */
+const TI_SERVICES = {
+  tv:{ti:"ፅገና ተለቪዥን",dTi:"ፀገማት ስክሪን፣ ሓይሊ፣ ብርሃንን ድምፅን"},
+  printer:{ti:"ፅገና ፕሪንተር",dTi:"ምጭባጥ ወረቐት፣ ፅሬት ሕትመት፣ ካርትሪጅን ድራይቨርን"},
+  copier:{ti:"ፅገና ፎቶ ኮፒ ማሽን",dTi:"ፅገና ድረም፣ ቶነር፣ መእተዊ ወረቐትን ፅሬት ኮፒን"},
+  computer:{ti:"ፅገና ኮምፒተር",dTi:"ፀገማት ሃርድዌር፣ ዊንዶውስ ምፅዓን፣ ቫይረስ ምፅራይን ምሕዳስን"},
+  laptop:{ti:"ፅገና ላፕቶፕ",dTi:"ስክሪን፣ ባተሪ፣ ኪቦርድ፣ ቻርጅን ድኹም ኣሰራርሓን"},
+  fridge:{ti:"ፅገና ፍሪጅ",dTi:"ዘይምዝቅዛሕ፣ ድምፂ ኮምፕረሰር፣ ጋዝን ቴርሞስታትን"},
+  washer:{ti:"ፅገና ናይ ክዳን ምሕፃቢ ማሽን",dTi:"ፀገማት ከበሮ፣ ፓምፕ፣ ምፍሳስ ማይን ቦርድ ምቁፅፃርን"},
+  oven:{ti:"ፅገና ኦቭን",dTi:"ፀገማት ኣሞቕቲ ክሊ፣ ቴርሞስታትን ምቁፅፃርን"},
+  solar:{ti:"ፅገና ሶላር",dTi:"ፓነል፣ ኢንቨርተር፣ ቻርጅ ኮንትሮለርን መርመራ ባተሪን"},
+  cctv:{ti:"ፅገና ሲሲቲቪ",dTi:"ካሜራ፣ ዲቪኣር፣ ገመድን ርሑቕ ምክትታልን"},
+  network:{ti:"ፅገና ኔትዎርክ",dTi:"ዋይፋይ፣ ራውተር፣ ገመድ ላንን ናይ ቤት ፅሕፈት ኔትዎርክን"}
+};
+SERVICES.forEach(s=>Object.assign(s,TI_SERVICES[s.id]));
+
+const T = {
+ en:{
+  brand:"Binyam", brandSub:"Electronics & IT Repair Center",
+  nav:{services:"Services",options:"Repair options",book:"Book",contact:"Contact"},
+  kicker:"Shire Endaselassie, Ethiopia",
+  heroTitle:"Repairs for your electronics and IT equipment, done properly.",
+  heroText:"From TVs and refrigerators to laptops, solar systems and CCTV. Choose a visit to your home or bring the device to our workshop.",
+  ctaBook:"Book a repair", ctaWa:"Chat on WhatsApp",
+  facts:["Home and workshop repair","Pick a date and time online","Confirm your appointment on WhatsApp"],
+  svcTitle:"Repair services", svcSub:"Tap a device to start a booking.", tapGo:"Book this repair",
+  otherTitle:"Another device?", otherText:"If your device is not listed, ask us on WhatsApp.",
+  optTitle:"Choose where we repair", optSub:"Pick the option that suits the device and your schedule.",
+  home:{t:"Home repair",d:"A technician visits your home or office in Shire Endaselassie. Best for large items such as refrigerators, washing machines, solar systems and CCTV.",b:"Choose home repair"},
+  shop:{t:"Workshop repair",d:"Bring the device to our repair center. Best for TVs, laptops, computers and printers.",b:"Choose workshop repair"},
+  selected:"Selected",
+  stepsTitle:"How booking works", steps:["Fill in the form","Send it on WhatsApp","We confirm your appointment"],
+  formTitle:"Book a repair appointment", formSub:"Fill in the details below, then send them to us on WhatsApp so we can confirm.",
+  f:{name:"Full name",phone:"Phone number",device:"Device type",model:"Device model",problem:"Describe the problem",repair:"Repair type",date:"Appointment date",time:"Appointment time"},
+  ph:{name:"Your name",phone:"e.g. 0911 23 45 67",model:"e.g. Samsung 43\" LED, HP LaserJet 1020",problem:"What is happening? When did it start?"},
+  choose:"Select a device", other:"Other device",
+  err:{req:"Please fill in this field.",phone:"Enter a valid phone number.",past:"Choose today or a later date."},
+  submit:"Review booking",
+  sumTitle:"Your booking is ready", sumText:"Send these details on WhatsApp so we can confirm your appointment. Nothing has been sent yet.",
+  send:"Send on WhatsApp", edit:"Edit details",
+  waHello:"Hello Binyam Electronics, I would like to book a repair.",
+  waGeneral:"Hello Binyam Electronics, I need help with a repair.",
+  contactTitle:"Visit or contact us", loc:"Location", locV:"Shire Endaselassie, Ethiopia", wa:"WhatsApp", waBtn:"Open WhatsApp",
+  footer:"© 2026 Binyam Electronics and IT Repair Center"
+ },
+ am:{
+  brand:"ቢንያም", brandSub:"የኤሌክትሮኒክስና አይቲ ጥገና ማዕከል",
+  nav:{services:"አገልግሎቶች",options:"የጥገና አማራጮች",book:"ቀጠሮ",contact:"አግኙን"},
+  kicker:"ሽሬ እንዳሥላሴ፣ ኢትዮጵያ",
+  heroTitle:"ለኤሌክትሮኒክስና ለአይቲ መሣሪያዎችዎ ትክክለኛ ጥገና።",
+  heroText:"ከቴሌቪዥንና ከማቀዝቀዣ እስከ ላፕቶፕ፣ ሶላርና ሲሲቲቪ። እኛ ወደ ቤትዎ እንድንመጣ ወይም መሣሪያውን ወደ ወርክሾፓችን እንዲያመጡ ይምረጡ።",
+  ctaBook:"ቀጠሮ ይያዙ", ctaWa:"በዋትስአፕ ያነጋግሩን",
+  facts:["የቤት ለቤትና የወርክሾፕ ጥገና","ቀንና ሰዓት በኦንላይን ይምረጡ","ቀጠሮዎን በዋትስአፕ ያረጋግጡ"],
+  svcTitle:"የጥገና አገልግሎቶች", svcSub:"ቀጠሮ ለመጀመር መሣሪያውን ይንኩ።", tapGo:"ይህን ጥገና ያስይዙ",
+  otherTitle:"ሌላ መሣሪያ አለዎት?", otherText:"መሣሪያዎ በዝርዝሩ ከሌለ በዋትስአፕ ይጠይቁን።",
+  optTitle:"ጥገናው የት እንዲደረግ ይፈልጋሉ?", optSub:"ለመሣሪያውና ለፕሮግራምዎ የሚስማማውን ይምረጡ።",
+  home:{t:"የቤት ለቤት ጥገና",d:"ቴክኒሺያን በሽሬ እንዳሥላሴ ወደሚገኘው ቤትዎ ወይም ቢሮዎ ይመጣል። እንደ ማቀዝቀዣ፣ የልብስ ማጠቢያ ማሽን፣ ሶላርና ሲሲቲቪ ላሉ ትላልቅ መሣሪያዎች ተስማሚ ነው።",b:"የቤት ለቤት ጥገና ይምረጡ"},
+  shop:{t:"የወርክሾፕ ጥገና",d:"መሣሪያውን ወደ ጥገና ማዕከላችን ያምጡ። ለቴሌቪዥን፣ ላፕቶፕ፣ ኮምፒውተርና ፕሪንተር ተስማሚ ነው።",b:"የወርክሾፕ ጥገና ይምረጡ"},
+  selected:"ተመርጧል",
+  stepsTitle:"ቀጠሮ እንዴት ይያዛል?", steps:["ቅጹን ይሙሉ","በዋትስአፕ ይላኩ","ቀጠሮዎን እናረጋግጣለን"],
+  formTitle:"የጥገና ቀጠሮ ይያዙ", formSub:"ከታች ያለውን ይሙሉ፤ ከዚያ ቀጠሮው እንዲረጋገጥ ዝርዝሩን በዋትስአፕ ይላኩልን።",
+  f:{name:"ሙሉ ስም",phone:"ስልክ ቁጥር",device:"የመሣሪያ ዓይነት",model:"የመሣሪያ ሞዴል",problem:"የችግሩ መግለጫ",repair:"የጥገና ዓይነት",date:"የቀጠሮ ቀን",time:"የቀጠሮ ሰዓት"},
+  ph:{name:"ስምዎን ይጻፉ",phone:"ለምሳሌ፦ 0911 23 45 67",model:"ለምሳሌ፦ Samsung 43\" LED",problem:"ምን ሆነ? መቼ ጀመረ?"},
+  choose:"መሣሪያ ይምረጡ", other:"ሌላ መሣሪያ",
+  err:{req:"እባክዎ ይህንን ይሙሉ።",phone:"ትክክለኛ ስልክ ቁጥር ያስገቡ።",past:"ዛሬን ወይም ከዚያ በኋላ ያለ ቀን ይምረጡ።"},
+  submit:"ቀጠሮውን ይመልከቱ",
+  sumTitle:"ቀጠሮዎ ተዘጋጅቷል", sumText:"ቀጠሮዎ እንዲረጋገጥ እነዚህን ዝርዝሮች በዋትስአፕ ይላኩ። እስካሁን ምንም አልተላከም።",
+  send:"በዋትስአፕ ይላኩ", edit:"ዝርዝሩን ያስተካክሉ",
+  waHello:"ሰላም ቢንያም ኤሌክትሮኒክስ፣ የጥገና ቀጠሮ መያዝ እፈልጋለሁ።",
+  waGeneral:"ሰላም ቢንያም ኤሌክትሮኒክስ፣ የጥገና እርዳታ እፈልጋለሁ።",
+  contactTitle:"ያግኙን", loc:"አድራሻ", locV:"ሽሬ እንዳሥላሴ፣ ኢትዮጵያ", wa:"ዋትስአፕ", waBtn:"ዋትስአፕ ክፈት",
+  footer:"© 2026 ቢንያም ኤሌክትሮኒክስና አይቲ ጥገና ማዕከል"
+ },
+ ti:{
+  brand:"ቢንያም", brandSub:"ማእከል ፅገና ኤሌክትሮኒክስን ኣይቲን",
+  nav:{services:"ኣገልግሎታት",options:"ኣማራፅታት ፅገና",book:"ቆፀራ",contact:"ርኸቡና"},
+  kicker:"ሽረ እንዳሥላሴ፣ ኢትዮጵያ",
+  heroTitle:"ንኤሌክትሮኒክስን ናይ ኣይቲ መሳርሒታትኩምን ብልክዕ ንፅግን።",
+  heroText:"ካብ ቲቪን ፍሪጅን ጀሚሩ ክሳብ ላፕቶፕ፣ ሶላርን ሲሲቲቪን። ናብ ገዛኹም ክንመፅእ ወይ ነቲ መሳርሒ ናብ ወርክሾፕና ከተምፅእዎ ምረፁ።",
+  ctaBook:"ቆፀራ ሓዙ", ctaWa:"ብዋትስኣፕ ተዛረቡና",
+  facts:["ናይ ገዛን ናይ ወርክሾፕን ፅገና","ዕለትን ሰዓትን ኦንላይን ምረፁ","ቆፀራኹም ብዋትስኣፕ ኣረጋግፁ"],
+  svcTitle:"ኣገልግሎታት ፅገና", svcSub:"ቆፀራ ንምጅማር ነቲ መሳርሒ ጠውቑ።", tapGo:"ቆፀራ ሓዙ",
+  otherTitle:"ካልእ መሳርሒ ኣሎኩም ድዩ?", otherText:"እቲ መሳርሒኹም ኣብ ዝርዝር እንተዘየሎ፣ ብዋትስኣፕ ሕተቱና።",
+  optTitle:"ፅገና ኣበይ ክግበር ትደልዩ?", optSub:"ንመሳርሒኹምን ንመደብኩምን ዝሰማማዕ ምረፁ።",
+  home:{t:"ናይ ገዛ ፅገና",d:"ሓደ ቴክኒሽያን ኣብ ሽረ እንዳሥላሴ ናብ ዘሎ ገዛኹም ወይ ቤት ፅሕፈትኩም ይመፅእ። ንዓበይቲ መሳርሒታት ከም ፍሪጅ፣ ናይ ክዳን ምሕፃቢ ማሽን፣ ሶላርን ሲሲቲቪን ዝበለፀ እዩ።",b:"ናይ ገዛ ፅገና ምረፁ"},
+  shop:{t:"ናይ ወርክሾፕ ፅገና",d:"ነቲ መሳርሒ ናብ ወርክሾፕና ኣምፅእዎ። ንተለቪዥን፣ ላፕቶፕ፣ ኮምፒተርን ፕሪንተርን ዝበለፀ እዩ።",b:"ናይ ወርክሾፕ ፅገና ምረፁ"},
+  selected:"ተመሪፁ",
+  stepsTitle:"ቆፀራ ብኸመይ ይሕዝ?", steps:["ቅጥዒ ምልኡ","ብዋትስኣፕ ስደዱ","ቆፀራኹም ነረጋግፅ"],
+  formTitle:"ናይ ፅገና ቆፀራ ሓዙ", formSub:"ዝርዝር ኣብ ታሕቲ ምልኡ፣ ድሕሪ እዚ ቆፀራኹም ንኽነረጋግፅ ብዋትስኣፕ ስደዱልና።",
+  f:{name:"ምሉእ ስም",phone:"ቁፅሪ ተሌፎን",device:"ዓይነት መሳርሒ",model:"ሞዴል መሳርሒ",problem:"መግለፂ ፀገም",repair:"ዓይነት ፅገና",date:"ዕለት ቆፀራ",time:"ሰዓት ቆፀራ"},
+  ph:{name:"ስምኩም ፅሓፉ",phone:"ንኣብነት፦ 0911 23 45 67",model:"ንኣብነት፦ Samsung 43\" LED",problem:"እንታይ ኮነ? መዓስ ጀሚሩ?"},
+  choose:"መሳርሒ ምረፁ", other:"ካልእ መሳርሒ",
+  err:{req:"በጃኹም እዚ ምልኡ።",phone:"ቅኑዕ ቁፅሪ ተሌፎን የእትዉ።",past:"ናይ ሎሚ ወይ ድሕሪኡ ዘሎ ዕለት ምረፁ።"},
+  submit:"ቆፀራ ርኣዩ",
+  sumTitle:"ቆፀራኹም ተዳልዩ ኣሎ", sumText:"ቆፀራኹም ንኽረጋገፅ እዚ ዝርዝር ብዋትስኣፕ ስደዱ። ክሳብ ሕጂ ዝተሰደ የለን።",
+  send:"ብዋትስኣፕ ስደዱ", edit:"ዝርዝር ቀይሩ",
+  waHello:"ሰላም ቢንያም ኤሌክትሮኒክስ፣ ናይ ፅገና ቆፀራ ክሕዝ ደልየ።",
+  waGeneral:"ሰላም ቢንያም ኤሌክትሮኒክስ፣ ሓገዝ ፅገና የድልየኒ።",
+  contactTitle:"ርኸቡና", loc:"ኣድራሻ", locV:"ሽረ እንዳሥላሴ፣ ኢትዮጵያ", wa:"ዋትስኣፕ", waBtn:"ዋትስኣፕ ክፈት",
+  footer:"© 2026 ቢንያም ኤሌክትሮኒክስን ናይ ኣይቲ ፅገና ማእከልን"
+ }
+};
+
+/* ---- New text for the booking confirmation and the admin dashboard (all three languages) ---- */
+const EXTRA={
+ en:{
+  f:{brand:"Device brand"},
+  ph:{brand:"e.g. Samsung, HP, LG",model:"e.g. 43\" LED, LaserJet 1020"},
+  err:{num:"Enter a valid amount."},
+  status:{pending:"Pending",accepted:"Accepted",in_progress:"In progress",completed:"Completed",delivered:"Delivered"},
+  bk:{submitSave:"Submit repair request",sending:"Sending…",okTitle:"Request received",okText:"Your repair request has been saved. We will contact you to confirm your appointment.",ref:"Reference number",okWa:"Send details on WhatsApp",newReq:"New request",failTitle:"Could not save your request",failText:"Please try again, or send the details on WhatsApp.",noDb:"Online saving is not connected yet. After you fill in the form, you will send the details to us on WhatsApp."},
+  adm:{show:"Show password",staffOnly:"For shop staff only.",admin:"Admin",title:"Admin Dashboard",back:"Back to website",loginTitle:"Admin login",email:"Email",password:"Password",signIn:"Sign in",signingIn:"Signing in…",signOut:"Sign out",loginErr:"Wrong email or password.",notAdmin:"This account does not have admin access.",setup:"The database is not connected yet. Follow the setup guide to connect Supabase, then the dashboard will work here.",locked:"Only the owner or editors of this Claude artifact can open the dashboard.",checking:"Checking access…",loading:"Loading requests…",loadErr:"Could not load requests. Check your connection and try again.",storage:"Storage",stSupabase:"Supabase database",stArtifact:"Claude artifact database",stNone:"Not connected",total:"All",search:"Search name, phone, device or reference",status:"Status",service:"Service",date:"Appointment date",all:"All",clear:"Clear filters",none:"No requests match your filters.",empty:"No repair requests yet.",count:"requests",customer:"Customer",received:"Received",est:"Estimated cost (ETB)",final:"Final payment (ETB)",notes:"Internal notes",notesHint:"Only admins can see these notes.",save:"Save changes",saving:"Saving…",saved:"Changes saved.",saveFail:"Could not save. Try again.",toList:"Back to list",wa:"Message on WhatsApp",refresh:"Refresh",currency:"ETB",ref:"Ref",pick:"Select a request to see its details."}
+ },
+ am:{
+  f:{brand:"የመሣሪያ ብራንድ"},
+  ph:{brand:"ለምሳሌ፦ Samsung, HP, LG",model:"ለምሳሌ፦ 43\" LED፣ LaserJet 1020"},
+  err:{num:"ትክክለኛ መጠን ያስገቡ።"},
+  status:{pending:"በመጠባበቅ ላይ",accepted:"ተቀብሏል",in_progress:"በሂደት ላይ",completed:"ተጠናቋል",delivered:"ለደንበኛ ተሰጥቷል"},
+  bk:{submitSave:"የጥገና ጥያቄ ላክ",sending:"በመላክ ላይ…",okTitle:"ጥያቄዎ ደርሶናል",okText:"የጥገና ጥያቄዎ ተመዝግቧል። ቀጠሮዎን ለማረጋገጥ እናነጋግርዎታለን።",ref:"የማጣቀሻ ቁጥር",okWa:"ዝርዝሩን በዋትስአፕ ላክ",newReq:"አዲስ ጥያቄ",failTitle:"ጥያቄዎን ማስቀመጥ አልተቻለም",failText:"እባክዎ እንደገና ይሞክሩ፤ ወይም ዝርዝሩን በዋትስአፕ ይላኩ።",noDb:"የመስመር ላይ ምዝገባ ገና አልተገናኘም። ቅጹን ከሞሉ በኋላ ዝርዝሩን በዋትስአፕ ይልካሉ።"},
+  adm:{show:"የይለፍ ቃል አሳይ",staffOnly:"ለሱቁ ሠራተኞች ብቻ።",admin:"አስተዳዳሪ",title:"የአስተዳዳሪ ዳሽቦርድ",back:"ወደ ድረ ገጹ ተመለስ",loginTitle:"የአስተዳዳሪ መግቢያ",email:"ኢሜይል",password:"የይለፍ ቃል",signIn:"ግባ",signingIn:"በመግባት ላይ…",signOut:"ውጣ",loginErr:"ኢሜይሉ ወይም የይለፍ ቃሉ ትክክል አይደለም።",notAdmin:"ይህ አካውንት የአስተዳዳሪ ፈቃድ የለውም።",setup:"ዳታቤዙ ገና አልተገናኘም። ሱፓቤዝን ለማገናኘት የማዋቀሪያ መመሪያውን ይከተሉ፤ ከዚያ ዳሽቦርዱ እዚህ ይሠራል።",locked:"ዳሽቦርዱን መክፈት የሚችሉት የዚህ Claude አርቲፋክት ባለቤት ወይም አርታዒዎች ብቻ ናቸው።",checking:"ፈቃድ በመፈተሽ ላይ…",loading:"ጥያቄዎች በመጫን ላይ…",loadErr:"ጥያቄዎችን መጫን አልተቻለም። ግንኙነትዎን ያረጋግጡና እንደገና ይሞክሩ።",storage:"ማከማቻ",stSupabase:"የሱፓቤዝ ዳታቤዝ",stArtifact:"የClaude አርቲፋክት ዳታቤዝ",stNone:"አልተገናኘም",total:"ሁሉም",search:"ስም፣ ስልክ፣ መሣሪያ ወይም ቁጥር ይፈልጉ",status:"ሁኔታ",service:"የአገልግሎት ዓይነት",date:"የቀጠሮ ቀን",all:"ሁሉም",clear:"ማጣሪያ አጽዳ",none:"ከማጣሪያዎ ጋር የሚመሳሰል ጥያቄ የለም።",empty:"እስካሁን ምንም የጥገና ጥያቄ የለም።",count:"ጥያቄዎች",customer:"ደንበኛ",received:"የደረሰበት ጊዜ",est:"ግምታዊ ወጪ (ብር)",final:"የመጨረሻ ክፍያ (ብር)",notes:"የውስጥ ማስታወሻ",notesHint:"ይህንን ማስታወሻ አስተዳዳሪዎች ብቻ ያያሉ።",save:"ለውጦችን አስቀምጥ",saving:"በማስቀመጥ ላይ…",saved:"ለውጦች ተቀምጠዋል።",saveFail:"ማስቀመጥ አልተቻለም። እንደገና ይሞክሩ።",toList:"ወደ ዝርዝር ተመለስ",wa:"በዋትስአፕ አነጋግር",refresh:"አድስ",currency:"ብር",ref:"ቁጥር",pick:"ዝርዝሩን ለማየት ጥያቄ ይምረጡ።"}
+ },
+ /*TI_START*/
+ ti:{
+  f:{brand:"ብራንድ መሳርሒ"},
+  ph:{brand:"ንኣብነት፦ Samsung, HP, LG",model:"ንኣብነት፦ 43\" LED፣ LaserJet 1020"},
+  err:{num:"ቅኑዕ መጠን የእትዉ።"},
+  status:{pending:"ይፅበ ኣሎ",accepted:"ተቐቢሉ",in_progress:"ኣብ ስራሕ ኣሎ",completed:"ተወዲኡ",delivered:"ንዓሚል ተረኪቡ"},
+  bk:{submitSave:"ናይ ፅገና ሕቶ ስደድ",sending:"ይልእክ ኣሎ…",okTitle:"ሕቶኹም በፂሑና",okText:"ናይ ፅገና ሕቶኹም ተመዝጊቡ። ቆፀራኹም ንምርግጋፅ ክንረኽበኩም ኢና።",ref:"ቁፅሪ መወከሲ",okWa:"ዝርዝር ብዋትስኣፕ ስደድ",newReq:"ሓድሽ ሕቶ",failTitle:"ሕቶኹም ምዕቋብ ኣይተኻኣለን",failText:"በጃኹም እንደገና ፈትኑ፤ ወይ ዝርዝር ብዋትስኣፕ ስደዱ።",noDb:"ናይ ኦንላይን ምዝገባ ገና ኣይተሓሓዘን። ቅጥዒ ምስ ሞልኣኩም ዝርዝር ብዋትስኣፕ ትሰዱ።"},
+  adm:{show:"ቃል ሕልፊ ኣርእይ",staffOnly:"ንሰራሕተኛታት ድኳን ጥራይ።",admin:"ኣመሓዳሪ",title:"ዳሽቦርድ ኣመሓዳሪ",back:"ናብ ድረ ገፅ ተመለስ",loginTitle:"መእተዊ ኣመሓዳሪ",email:"ኢሜይል",password:"ቃል ሕልፊ",signIn:"እቶ",signingIn:"ይኣቱ ኣሎ…",signOut:"ውፃእ",loginErr:"ኢሜይል ወይ ቃል ሕልፊ ጌጋ እዩ።",notAdmin:"እዚ ኣካውንት ናይ ኣመሓዳሪ ፍቃድ የብሉን።",setup:"እቲ ዳታቤዝ ገና ኣይተሓሓዘን። ሱፓቤዝ ንምሕዛዝ መምርሒ ምድላው ተኸተሉ፤ ድሕሪኡ እቲ ዳሽቦርድ ኣብዚ ይሰርሕ።",locked:"ነቲ ዳሽቦርድ ክኸፍቱ ዝኽእሉ ናይዚ ናይ Claude ኣርቲፋክት ወናኒ ወይ ኣርታዒታት ጥራይ እዮም።",checking:"ፍቃድ ይምርምር ኣሎ…",loading:"ሕቶታት ይፅዕን ኣሎ…",loadErr:"ሕቶታት ምፅዓን ኣይተኻኣለን። ርክብኩም ኣረጋግፁ እንደገና ፈትኑ።",storage:"መዝገብ",stSupabase:"ዳታቤዝ ሱፓቤዝ",stArtifact:"ዳታቤዝ ናይ Claude ኣርቲፋክት",stNone:"ኣይተሓሓዘን",total:"ኩሉ",search:"ስም፣ ስልኪ፣ መሳርሒ ወይ ቁፅሪ ድለዩ",status:"ኩነታት",service:"ዓይነት ኣገልግሎት",date:"ዕለት ቆፀራ",all:"ኩሉ",clear:"ማጣሪያ ኣፅሪ",none:"ምስ ማጣሪያኹም ዝሰማማዕ ሕቶ የለን።",empty:"ክሳብ ሕጂ ዝኾነ ናይ ፅገና ሕቶ የለን።",count:"ሕቶታት",customer:"ዓሚል",received:"ዝበፅሐሉ ግዜ",est:"ግምታዊ ወፃኢ (ብር)",final:"ናይ መወዳእታ ክፍሊት (ብር)",notes:"ናይ ውሽጢ መዘኻኸሪ",notesHint:"እዚ መዘኻኸሪ ኣመሓደርቲ ጥራይ እዮም ዝርእይዎ።",save:"ለውጢ ዕቀብ",saving:"ይዕቅብ ኣሎ…",saved:"ለውጢ ተዐቂቡ።",saveFail:"ምዕቋብ ኣይተኻኣለን። እንደገና ፈትኑ።",toList:"ናብ ዝርዝር ተመለስ",wa:"ብዋትስኣፕ ተዛረቦ",refresh:"ሓድስ",currency:"ብር",ref:"ቁፅሪ",pick:"ዝርዝር ንምርኣይ ሕቶ ምረፁ።"}
+ }
+ /*TI_END*/
+};
+["en","am","ti"].forEach(l=>{
+  const e=EXTRA[l],x=T[l];
+  x.f=Object.assign({},x.f,e.f);
+  x.ph=Object.assign({},x.ph,e.ph);
+  x.err=Object.assign({},x.err,e.err);
+  x.status=e.status;x.bk=e.bk;x.adm=e.adm;
+});
+
+/* ---- icons (24x24 stroke) ---- */
+const ICONS = {
+  tv:[["rect",{x:3,y:7,width:18,height:13,rx:2}],["polyline",{points:"8,3 12,7 16,3"}]],
+  printer:[["path",{d:"M6 9V3h12v6"}],["rect",{x:3,y:9,width:18,height:8,rx:2}],["rect",{x:7,y:14,width:10,height:7,rx:1}]],
+  copier:[["path",{d:"M5 9l2-4h10l2 4"}],["rect",{x:3,y:9,width:18,height:11,rx:2}],["line",{x1:7,y1:14,x2:17,y2:14}]],
+  computer:[["rect",{x:3,y:4,width:18,height:12,rx:2}],["line",{x1:8,y1:20,x2:16,y2:20}],["line",{x1:12,y1:16,x2:12,y2:20}]],
+  laptop:[["rect",{x:5,y:5,width:14,height:10,rx:1}],["path",{d:"M2 19h20"}]],
+  fridge:[["rect",{x:6,y:2,width:12,height:20,rx:2}],["line",{x1:6,y1:10,x2:18,y2:10}],["line",{x1:9,y1:5,x2:9,y2:8}],["line",{x1:9,y1:13,x2:9,y2:17}]],
+  washer:[["rect",{x:4,y:2,width:16,height:20,rx:2}],["circle",{cx:12,cy:14,r:5}],["line",{x1:4,y1:8,x2:20,y2:8}],["line",{x1:7,y1:5,x2:8,y2:5}]],
+  oven:[["rect",{x:3,y:4,width:18,height:16,rx:2}],["line",{x1:3,y1:9,x2:21,y2:9}],["rect",{x:6,y:12,width:12,height:5,rx:1}],["line",{x1:7,y1:6.5,x2:8,y2:6.5}],["line",{x1:11,y1:6.5,x2:12,y2:6.5}]],
+  solar:[["polygon",{points:"3,21 6,11 21,11 18,21"}],["line",{x1:12,y1:11,x2:10.5,y2:21}],["line",{x1:4.5,y1:16,x2:19.5,y2:16}],["circle",{cx:12,cy:5,r:2.5}]],
+  cctv:[["path",{d:"M3 7l12-3 3 7-12 3z"}],["path",{d:"M18 9l3 1"}],["path",{d:"M8 14l-1 6M4 20h6"}]],
+  network:[["circle",{cx:12,cy:5,r:2}],["circle",{cx:5,cy:19,r:2}],["circle",{cx:19,cy:19,r:2}],["line",{x1:12,y1:7,x2:12,y2:12}],["path",{d:"M12 12L5 17M12 12l7 5"}]],
+  lock:[["rect",{x:5,y:11,width:14,height:10,rx:2}],["path",{d:"M8 11V8a4 4 0 0 1 8 0v3"}]],
+  other:[["circle",{cx:12,cy:12,r:9}],["path",{d:"M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7"}],["line",{x1:12,y1:17,x2:12,y2:17.01}]],
+  wrench:[["path",{d:"M14.7 6.3a4 4 0 0 0-5.4 5.1L3 17.7 6.3 21l6.3-6.3a4 4 0 0 0 5.1-5.4l-2.6 2.6-2.4-.6-.6-2.4z"}]],
+  check:[["path",{d:"M5 12.5l4.5 4.5L19 7.5"}]],
+  pin:[["path",{d:"M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"}],["circle",{cx:12,cy:9.5,r:2.5}]],
+  chat:[["path",{d:"M4 20l1.4-4.2A8 8 0 1 1 8.4 18.8z"}],["path",{d:"M9 9.5c.4 2.4 2.2 4.2 5 5l1.2-1.4-1.9-1-.9.7c-.8-.4-1.5-1.1-1.9-1.9l.7-.9-1-1.9z"}]]
+};
+function Icon(p){
+  const size=p.size||24, color=p.color||"#1456D8";
+  return h("svg",{width:size,height:size,viewBox:"0 0 24 24",fill:"none",stroke:color,strokeWidth:1.8,strokeLinecap:"round",strokeLinejoin:"round","aria-hidden":"true"},
+    ICONS[p.name].map((el,i)=>h(el[0],Object.assign({key:i},el[1]))));
+}
+
+function pad(n){return String(n).padStart(2,"0")}
+function todayStr(){try{const v=new Date().toLocaleDateString("en-CA",{timeZone:"Africa/Addis_Ababa"});if(/^\d{4}-\d{2}-\d{2}$/.test(v))return v}catch(e){}const d=new Date();return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())}
+function waLink(text){return "https://wa.me/"+WA_NUMBER+"?text="+encodeURIComponent(text)}
+function scrollToId(id){const el=document.getElementById(id);if(el)el.scrollIntoView({behavior:"smooth",block:"start"})}
+
+const STATUSES=["pending","accepted","in_progress","completed","delivered"];
+const EMPTY={name:"",phone:"",device:"",brand:"",model:"",problem:"",repair:"workshop",date:"",time:"",hp:""};
+const ORDER=["name","phone","device","brand","model","date","time","problem"];
+const LIM={name:100,phone:20,brand:60,model:100,problem:1500};
+
+function validate(f,today){
+  const e={};
+  ["name","device","brand","model","problem","date","time"].forEach(k=>{if(!String(f[k]).trim())e[k]="req"});
+  if(!e.name&&f.name.trim().length<2)e.name="req";
+  if(!e.problem&&f.problem.trim().length<3)e.problem="req";
+  const digits=f.phone.replace(/[\s\-+()]/g,"");
+  if(!f.phone.trim())e.phone="req";
+  else if(!/^\d{9,13}$/.test(digits))e.phone="phone";
+  if(f.date&&f.date<today)e.date="past";
+  return e;
+}
+function svcLabel(id,lang,t){const s=SERVICES.find(x=>x.id===id);return s?s[lang]:(id==="other"?t.other:(id||""))}
+function waPhone(p){let d=String(p||"").replace(/\D/g,"");if(d.indexOf("00")===0)d=d.slice(2);if(d.charAt(0)==="0")d="251"+d.slice(1);else if(d.length===9)d="251"+d;return d}
+function fmtDT(iso){const d=new Date(iso);if(isNaN(d.getTime()))return "";return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())+" "+pad(d.getHours())+":"+pad(d.getMinutes())}
+function makeRef(){const a="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";const b=new Uint8Array(6);crypto.getRandomValues(b);let s="";for(let i=0;i<6;i++)s+=a.charAt(b[i]%a.length);return "BE-"+s}
+function loadScript(src){return new Promise((res,rej)=>{const s=document.createElement("script");s.src=src;s.onload=res;s.onerror=()=>rej(new Error("load failed"));document.head.appendChild(s)})}
+
+/* ---- Database connection ----
+   Supabase: fill in these two values (see SETUP-GUIDE.md).
+   Use the PUBLISHABLE key (sb_publishable_...). It is public by design and safe in the page
+   only because the database rules (row level security) block everything the SQL does not allow.
+   NEVER put a secret key (sb_secret_...) or a service_role key here. */
+const CONFIG={supabaseUrl:"https://rdrzywhnrklduconcaou.supabase.co",supabasePublishableKey:"sb_publishable_o9kPCoD7o25RmIa4OB_s1w_ijwAVcZf"};
+
+/* Backend A: Claude artifact database (works only inside Claude, for the owner/editors) */
+function artifactBackend(db,user){
+  const col=db.collection("requests");
+  const canAdmin=async()=>{try{return user?(await user.canEdit())===true:false}catch(e){return false}};
+  return {
+    mode:"artifact",
+    canAdmin:canAdmin,
+    canSave:canAdmin,
+    async submit(rec){
+      const ref=makeRef();
+      await col.doc(ref).set(Object.assign({},rec,{reference:ref,status:"pending",estCost:null,finalPay:null,notes:"",createdAt:new Date().toISOString()}));
+      return ref;
+    },
+    subscribe(ok,bad){
+      return col.orderBy("createdAt","desc").limit(1000).onSnapshot(
+        s=>ok(s.docs.map(d=>Object.assign({id:d.id},d.data()))),
+        e=>{if(bad)bad(e)});
+    },
+    async update(id,patch){await col.doc(id).update(patch)}
+  };
+}
+
+/* Backend B: Supabase (works on your own hosted copy of the site) */
+function supabaseBackend(sb){
+  const num=v=>(v===null||v===undefined)?null:Number(v);
+  const fromRow=r=>({id:r.id,reference:r.reference,createdAt:r.created_at,name:r.customer_name,phone:r.phone,deviceType:r.device_type,brand:r.brand,model:r.model,problem:r.problem,date:r.preferred_date,time:String(r.preferred_time||"").slice(0,5),service:r.service_type,lang:r.language,status:r.status,estCost:num(r.estimated_cost),finalPay:num(r.final_payment),notes:r.admin_notes||""});
+  return {
+    mode:"supabase",
+    async submit(rec){
+      const res=await sb.rpc("submit_repair_request",{p_customer_name:rec.name,p_phone:rec.phone,p_device_type:rec.deviceType,p_brand:rec.brand,p_model:rec.model,p_problem:rec.problem,p_preferred_date:rec.date,p_preferred_time:rec.time,p_service_type:rec.service,p_language:rec.lang});
+      if(res.error)throw res.error;
+      if(typeof res.data!=="string"||!res.data)throw new Error("no_reference");
+      return res.data;
+    },
+    async session(){const r=await sb.auth.getSession();return r.data?r.data.session:null},
+    async signIn(email,password){const r=await sb.auth.signInWithPassword({email:email,password:password});if(r.error)throw r.error},
+    async signOut(){await sb.auth.signOut()},
+    async isAdmin(){const r=await sb.rpc("is_admin");return !r.error&&r.data===true},
+    onSignedOut(cb){
+      const r=sb.auth.onAuthStateChange(ev=>{if(ev==="SIGNED_OUT")cb()});
+      return ()=>{try{r.data.subscription.unsubscribe()}catch(e){}};
+    },
+    subscribe(ok,bad){
+      let alive=true;
+      const load=async()=>{
+        try{
+          const r=await sb.from("repair_requests").select("*").order("created_at",{ascending:false}).limit(1000);
+          if(r.error)throw r.error;
+          if(alive)ok((r.data||[]).map(fromRow));
+        }catch(e){if(alive&&bad)bad(e)}
+      };
+      load();
+      const id=setInterval(load,30000);
+      return ()=>{alive=false;clearInterval(id)};
+    },
+    async update(id,p){
+      const patch={};
+      if("status" in p)patch.status=p.status;
+      if("estCost" in p)patch.estimated_cost=p.estCost;
+      if("finalPay" in p)patch.final_payment=p.finalPay;
+      if("notes" in p)patch.admin_notes=p.notes;
+      const r=await sb.from("repair_requests").update(patch).eq("id",id).select("id");
+      if(r.error)throw r.error;
+      /* If the rules refused the change, Supabase reports no error but changes no row. */
+      if(!r.data||r.data.length!==1)throw new Error("not_saved");
+    }
+  };
+}
+
+function keyIsSecret(k){
+  if(/^sb_secret_/i.test(k))return true;
+  const part=k.split(".");
+  if(part.length===3){try{const j=JSON.parse(atob(part[1].replace(/-/g,"+").replace(/_/g,"/")));return j.role==="service_role"}catch(e){}}
+  return false;
+}
+const SB_LIB=["https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.1/dist/umd/supabase.js","https://unpkg.com/@supabase/supabase-js@2.110.1/dist/umd/supabase.js"];
+async function loadFirst(urls){
+  let last;
+  for(const u of urls){
+    try{await loadScript(u);if(window.supabase&&window.supabase.createClient)return}catch(e){last=e}
+  }
+  throw last||new Error("load failed");
+}
+
+async function initBackend(){
+  const url=(CONFIG.supabaseUrl||"").trim(),key=(CONFIG.supabasePublishableKey||"").trim();
+  if(url||key){
+    /* Configured for Supabase. A secret key or a half-filled setting is refused, never used. */
+    if(!url||!key||keyIsSecret(key)||!/^https:\/\//i.test(url))return {mode:"none",failed:true};
+    try{
+      await loadFirst(SB_LIB);
+      return supabaseBackend(window.supabase.createClient(url.replace(/\/+$/,""),key,{auth:{detectSessionInUrl:false}}));
+    }catch(e){return {mode:"none",failed:true}}
+  }
+  try{
+    if(window.claude&&window.claude.use){
+      const db=await window.claude.use("db");
+      const user=await window.claude.use("user");
+      if(db)return artifactBackend(db,user);
+    }
+  }catch(e){}
+  return {mode:"none"};
+}
+
+/* ---- Admin dashboard ---- */
+function Pill(p){return h("span",{className:"pill p-"+p.s},p.label)}
+
+function Editor(p){
+  const rec=p.rec,backend=p.backend,t=p.t,lang=p.lang,a=t.adm;
+  const [status,setStatus]=useState(rec.status||"pending");
+  const [est,setEst]=useState(rec.estCost===null||rec.estCost===undefined?"":String(rec.estCost));
+  const [fin,setFin]=useState(rec.finalPay===null||rec.finalPay===undefined?"":String(rec.finalPay));
+  const [notes,setNotes]=useState(rec.notes||"");
+  const [busy,setBusy]=useState(false);
+  const [bad,setBad]=useState({});
+  const parse=v=>{const s=String(v).trim();if(s==="")return {v:null};const n=Number(s);return (isFinite(n)&&n>=0)?{v:n}:{err:true}};
+  async function save(ev){
+    ev.preventDefault();
+    const e1=parse(est),f1=parse(fin);
+    const nb={};if(e1.err)nb.est=1;if(f1.err)nb.fin=1;
+    setBad(nb);
+    if(nb.est||nb.fin)return;
+    setBusy(true);
+    const patch={status:status,estCost:e1.v,finalPay:f1.v,notes:notes.trim().slice(0,4000)};
+    try{await backend.update(rec.id,patch);p.onSaved(rec.id,patch);p.toast(a.saved)}
+    catch(x){p.toast(a.saveFail,true)}
+    setBusy(false);
+  }
+  const rows=[[t.f.name,rec.name],[t.f.phone,rec.phone],[t.f.device,svcLabel(rec.deviceType,lang,t)],[t.f.brand,rec.brand],[t.f.model,rec.model],[t.f.repair,rec.service==="home"?t.home.t:t.shop.t],[t.f.date,rec.date],[t.f.time,rec.time],[a.received,fmtDT(rec.createdAt)],[t.f.problem,rec.problem]];
+  return h("div",{className:"panel"},
+    h("button",{type:"button",className:"btn btn-line sm back-btn",onClick:p.onBack},"← "+a.toList),
+    h("div",{className:"head"},h("h3",null,rec.reference),h(Pill,{s:rec.status,label:t.status[rec.status]||rec.status})),
+    h("dl",{className:"sum"},rows.map((r,i)=>h("div",{key:i},h("dt",null,r[0]),h("dd",null,r[1])))),
+    h("a",{className:"btn btn-wa sm",href:"https://wa.me/"+waPhone(rec.phone),target:"_blank",rel:"noopener noreferrer"},h(Icon,{name:"chat",color:"#fff",size:18}),a.wa),
+    h("form",{className:"stack",onSubmit:save,noValidate:true},
+      h("div",{className:"fld"},h("label",{htmlFor:"ed-status"},a.status),
+        h("select",{id:"ed-status",className:"inp",value:status,onChange:e=>setStatus(e.target.value)},STATUSES.map(s=>h("option",{key:s,value:s},t.status[s])))),
+      h("div",{className:"fld"},h("label",{htmlFor:"ed-est"},a.est),
+        h("input",{id:"ed-est",className:"inp",type:"text",inputMode:"decimal",value:est,"aria-invalid":bad.est?"true":"false",onChange:e=>setEst(e.target.value)}),
+        bad.est?h("div",{className:"msg",role:"alert"},t.err.num):null),
+      h("div",{className:"fld"},h("label",{htmlFor:"ed-fin"},a.final),
+        h("input",{id:"ed-fin",className:"inp",type:"text",inputMode:"decimal",value:fin,"aria-invalid":bad.fin?"true":"false",onChange:e=>setFin(e.target.value)}),
+        bad.fin?h("div",{className:"msg",role:"alert"},t.err.num):null),
+      h("div",{className:"fld"},h("label",{htmlFor:"ed-notes"},a.notes),
+        h("textarea",{id:"ed-notes",className:"inp",maxLength:4000,value:notes,onChange:e=>setNotes(e.target.value)}),
+        h("div",{className:"hint"},a.notesHint)),
+      h("button",{type:"submit",className:"btn btn-blue",disabled:busy},busy?a.saving:a.save)));
+}
+
+function Dashboard(p){
+  const backend=p.backend,t=p.t,lang=p.lang,a=t.adm;
+  const [rows,setRows]=useState(null);
+  const [loadErr,setLoadErr]=useState(false);
+  const [tick,setTick]=useState(0);
+  const [q,setQ]=useState("");
+  const [fs,setFs]=useState("all");
+  const [fv,setFv]=useState("all");
+  const [fd,setFd]=useState("");
+  const [sel,setSel]=useState(null);
+
+  useEffect(()=>{
+    setLoadErr(false);
+    const un=backend.subscribe(r=>{setRows(r);setLoadErr(false)},()=>setLoadErr(true));
+    return ()=>{if(un)un()};
+  },[backend,tick]);
+
+  function onSaved(id,patch){setRows(r=>r?r.map(x=>x.id===id?Object.assign({},x,patch):x):r)}
+
+  const counts={};STATUSES.forEach(s=>{counts[s]=0});
+  (rows||[]).forEach(r=>{if(counts[r.status]!==undefined)counts[r.status]++});
+  const ql=q.trim().toLowerCase(),qd=q.replace(/\D/g,"");
+  const list=(rows||[]).filter(r=>{
+    if(fs!=="all"&&r.status!==fs)return false;
+    if(fv!=="all"&&r.service!==fv)return false;
+    if(fd&&r.date!==fd)return false;
+    if(ql){
+      const hay=[r.name,r.phone,r.reference,r.brand,r.model,svcLabel(r.deviceType,lang,t),r.problem].join(" ").toLowerCase();
+      const byPhone=qd.length>=3&&String(r.phone).replace(/\D/g,"").indexOf(qd)>=0;
+      if(hay.indexOf(ql)<0&&!byPhone)return false;
+    }
+    return true;
+  });
+  const cur=rows&&sel?rows.find(r=>r.id===sel):null;
+  const filtered=q||fs!=="all"||fv!=="all"||fd;
+
+  return h("div",null,
+    h("div",{className:"chip-row"},
+      h("button",{type:"button",className:"stat","aria-pressed":fs==="all",onClick:()=>setFs("all")},h("span",null,a.total),h("b",null,rows?rows.length:0)),
+      STATUSES.map(s=>h("button",{key:s,type:"button",className:"stat","aria-pressed":fs===s,onClick:()=>setFs(s)},h("span",null,t.status[s]),h("b",null,counts[s])))),
+    h("div",{className:"filters"},
+      h("input",{className:"inp",type:"search","aria-label":a.search,placeholder:a.search,value:q,onChange:e=>setQ(e.target.value)}),
+      h("select",{className:"inp","aria-label":a.service,value:fv,onChange:e=>setFv(e.target.value)},
+        h("option",{value:"all"},a.service+": "+a.all),h("option",{value:"home"},t.home.t),h("option",{value:"workshop"},t.shop.t)),
+      h("input",{className:"inp",type:"date","aria-label":a.date,value:fd,onChange:e=>setFd(e.target.value)}),
+      h("div",{className:"row"},
+        filtered?h("button",{type:"button",className:"btn btn-line sm",onClick:()=>{setQ("");setFs("all");setFv("all");setFd("")}},a.clear):null,
+        backend.mode==="supabase"?h("button",{type:"button",className:"btn btn-line sm",onClick:()=>setTick(x=>x+1)},a.refresh):null)),
+    loadErr?h("div",{className:"alert",role:"alert"},a.loadErr):null,
+    rows===null&&!loadErr?h("div",{className:"info"},a.loading):null,
+    rows!==null?h("div",{className:"adm-grid"+(cur?" has-sel":"")},
+      h("div",{className:"adm-list"},
+        h("div",{className:"count"},list.length+" "+a.count),
+        list.length===0?h("div",{className:"info"},rows.length===0?a.empty:a.none):
+        h("div",{className:"list"},list.map(r=>h("button",{key:r.id,type:"button",className:"req","aria-current":sel===r.id?"true":"false",onClick:()=>setSel(r.id)},
+          h("div",{className:"r1"},h("strong",null,r.name),h(Pill,{s:r.status,label:t.status[r.status]||r.status})),
+          h("small",null,svcLabel(r.deviceType,lang,t)+" · "+r.brand+" "+r.model),
+          h("small",null,r.date+" "+r.time+" · "+(r.service==="home"?t.home.t:t.shop.t)),
+          h("small",null,r.phone+" · "+r.reference))))),
+      h("div",{className:"adm-detail"},
+        cur?h(Editor,{key:cur.id,rec:cur,backend:backend,t:t,lang:lang,onBack:()=>setSel(null),onSaved:onSaved,toast:p.toast}):
+        h("div",{className:"panel muted"},a.pick))):null);
+}
+
+function AdminView(p){
+  const backend=p.backend,t=p.t,a=t.adm;
+  const [state,setState]=useState("checking");
+  const [email,setEmail]=useState("");
+  const [pw,setPw]=useState("");
+  const [busy,setBusy]=useState(false);
+  const [err,setErr]=useState("");
+  const [showPw,setShowPw]=useState(false);
+
+  useEffect(()=>{
+    let alive=true;
+    (async()=>{
+      try{
+        if(backend.mode==="artifact"){const ok=await backend.canAdmin();if(alive)setState(ok?"ok":"locked")}
+        else if(backend.mode==="supabase"){
+          const s=await backend.session();
+          if(!alive)return;
+          if(!s){setState("login");return}
+          const ok=await backend.isAdmin();
+          if(alive)setState(ok?"ok":"denied");
+        }
+        else if(backend.mode==="none"){setState("setup")}
+        else setState("checking");
+      }catch(e){if(alive)setState(backend.mode==="supabase"?"login":"locked")}
+    })();
+    return ()=>{alive=false};
+  },[backend]);
+
+  useEffect(()=>{
+    if(backend.mode!=="supabase"||!backend.onSignedOut)return;
+    return backend.onSignedOut(()=>setState("login"));
+  },[backend]);
+
+  async function doLogin(ev){
+    ev.preventDefault();
+    setBusy(true);setErr("");
+    try{
+      await backend.signIn(email.trim(),pw);
+      const ok=await backend.isAdmin();
+      setPw("");
+      setState(ok?"ok":"denied");
+    }catch(x){setErr(a.loginErr)}
+    setBusy(false);
+  }
+  async function doSignOut(){try{await backend.signOut()}catch(e){}setState("login")}
+
+  const stLabel=backend.mode==="supabase"?a.stSupabase:(backend.mode==="artifact"?a.stArtifact:a.stNone);
+  const bar=h("div",{className:"adm-bar"},
+    h("h2",null,a.title),
+    h("div",{className:"row"},
+      (backend.mode==="loading"||(backend.mode==="supabase"&&state!=="ok"))?null:h("span",{className:"pill "+(backend.mode==="none"?"p-pending":"p-accepted")},a.storage+": "+stLabel),
+      state==="ok"&&backend.mode==="supabase"?h("button",{type:"button",className:"btn btn-line sm",onClick:doSignOut},a.signOut):null,
+      h("button",{type:"button",className:"btn btn-line sm",onClick:p.onExit},a.back)));
+
+  let body;
+  if(state==="checking")body=h("div",{className:"info"},a.checking);
+  else if(state==="setup")body=h("div",{className:"info"},a.setup);
+  else if(state==="locked")body=h("div",{className:"info"},a.locked);
+  else if(state==="denied")body=h("div",{className:"alert",role:"alert"},a.notAdmin,h("button",{type:"button",className:"btn btn-line sm",onClick:doSignOut},a.signOut));
+  else if(state==="login")body=h("form",{className:"panel login stack",onSubmit:doLogin,style:{marginTop:0}},
+    h("div",{className:"login-h"},h("div",{className:"ico"},h(Icon,{name:"lock",size:24})),h("div",null,h("h3",null,a.loginTitle),h("div",{className:"hint"},a.staffOnly))),
+    h("div",{className:"fld"},h("label",{htmlFor:"ad-email"},a.email),h("input",{id:"ad-email",className:"inp",type:"email",autoComplete:"username",required:true,value:email,onChange:e=>setEmail(e.target.value)})),
+    h("div",{className:"fld"},h("label",{htmlFor:"ad-pw"},a.password),h("input",{id:"ad-pw",className:"inp",type:showPw?"text":"password",autoComplete:"current-password",required:true,value:pw,onChange:e=>setPw(e.target.value)}),h("label",{className:"chk",htmlFor:"ad-show"},h("input",{id:"ad-show",type:"checkbox",checked:showPw,onChange:e=>setShowPw(e.target.checked)}),a.show)),
+    err?h("div",{className:"msg",role:"alert"},err):null,
+    h("button",{type:"submit",className:"btn btn-blue",disabled:busy},busy?a.signingIn:a.signIn));
+  else body=h(Dashboard,{backend:backend,t:t,lang:p.lang,toast:p.toast});
+
+  return h("div",{className:"adm"},bar,body);
+}
+
+/* ---- App ---- */
+function App(){
+  const [lang,setLang]=useState(()=>{try{const v=localStorage.getItem("binyam-lang");return v==="am"||v==="ti"?v:"en"}catch(e){return "en"}});
+  const [form,setForm]=useState(EMPTY);
+  const [errors,setErrors]=useState({});
+  const [done,setDone]=useState(false);
+  const [saved,setSaved]=useState(null);
+  const [saving,setSaving]=useState(false);
+  const [fail,setFail]=useState(false);
+  const [backend,setBackend]=useState({mode:"loading"});
+  const [savable,setSavable]=useState(false);
+  const [view,setView]=useState(()=>{try{return location.hash==="#admin"?"admin":"site"}catch(e){return "site"}});
+  const [toastMsg,setToastMsg]=useState(null);
+  const timer=React.useRef(null);
+  const t=T[lang], today=todayStr();
+
+  useEffect(()=>{
+    document.documentElement.lang=lang;
+    try{localStorage.setItem("binyam-lang",lang)}catch(e){}
+  },[lang]);
+  useEffect(()=>{let alive=true;initBackend().then(b=>{if(alive)setBackend(b)});return ()=>{alive=false}},[]);
+  useEffect(()=>{
+    let alive=true;
+    if(backend.mode==="supabase")setSavable(true);
+    else if(backend.mode==="artifact")backend.canSave().then(ok=>{if(alive)setSavable(ok)});
+    else setSavable(false);
+    return ()=>{alive=false};
+  },[backend]);
+  useEffect(()=>{
+    const f=()=>setView(location.hash==="#admin"?"admin":"site");
+    window.addEventListener("hashchange",f);
+    return ()=>window.removeEventListener("hashchange",f);
+  },[]);
+  useEffect(()=>{window.scrollTo(0,0)},[view]);
+
+  function toast(msg,bad){setToastMsg({msg:msg,bad:!!bad});clearTimeout(timer.current);timer.current=setTimeout(()=>setToastMsg(null),3500)}
+  function goAdmin(){setView("admin");try{location.hash="admin"}catch(e){}}
+  function goSite(){setView("site");try{location.hash="site"}catch(e){}}
+
+  const set=(k,v)=>{setForm(f=>Object.assign({},f,{[k]:v}));setErrors(e=>{if(!e[k])return e;const n=Object.assign({},e);delete n[k];return n})};
+  const svcName=id=>svcLabel(id,lang,t);
+
+  function pickService(id){set("device",id);scrollToId("booking")}
+  function pickRepair(r){set("repair",r);scrollToId("booking")}
+
+  async function onSubmit(ev){
+    ev.preventDefault();
+    if(saving)return;
+    const e=validate(form,today);
+    setErrors(e);
+    const first=ORDER.find(k=>e[k]);
+    if(first){const el=document.getElementById("f-"+first);if(el)el.focus();return}
+    if(form.hp)return;
+    setFail(false);
+    if(savable){
+      setSaving(true);
+      try{
+        const ref=await backend.submit({name:form.name.trim(),phone:form.phone.trim().replace(/\s+/g," "),deviceType:form.device,brand:form.brand.trim(),model:form.model.trim(),problem:form.problem.trim(),date:form.date,time:form.time,service:form.repair,lang:lang});
+        setSaved({ref:ref});setDone(true);
+      }catch(x){
+        if(x&&String(x.message||"").indexOf("date_in_past")>=0){setErrors({date:"past"});const el=document.getElementById("f-date");if(el)el.focus()}
+        else setFail(true);
+      }
+      setSaving(false);
+    }else{
+      setSaved(null);setDone(true);
+    }
+    setTimeout(()=>scrollToId("booking"),50);
+  }
+  function newRequest(){setForm(EMPTY);setErrors({});setSaved(null);setFail(false);setDone(false)}
+
+  function message(){
+    const rep=form.repair==="home"?t.home.t:t.shop.t;
+    const L=t.f;
+    const lines=[t.waHello,""];
+    if(saved&&saved.ref)lines.push(t.bk.ref+": "+saved.ref);
+    lines.push(L.name+": "+form.name.trim(),
+      L.phone+": "+form.phone.trim(),
+      L.device+": "+svcName(form.device),
+      L.brand+": "+form.brand.trim(),
+      L.model+": "+form.model.trim(),
+      L.repair+": "+rep,
+      L.date+": "+form.date,
+      L.time+": "+form.time,
+      L.problem+": "+form.problem.trim());
+    return lines.join("\n");
+  }
+
+  const nav=(id,label)=>h("button",{type:"button",onClick:()=>scrollToId(id)},label);
+
+  /* header */
+  const header=h("header",{className:"hdr"},h("div",{className:"wrap"},
+    h("div",{className:"brand"},
+      h("div",{className:"logo"},h(Icon,{name:"wrench",color:"#fff",size:22})),
+      h("div",{className:"brand-t"},h("strong",null,t.brand),h("span",null,t.brandSub))),
+    view==="site"?h("nav",{className:"nav","aria-label":"Main"},
+      nav("services",t.nav.services),nav("options",t.nav.options),nav("booking",t.nav.book),nav("contact",t.nav.contact)):null,
+    h("div",{className:"lang",role:"group","aria-label":"Language"},
+      [["en","English","en"],["am","አማርኛ","am"],["ti","ትግርኛ","ti"]].map(l=>
+        h("button",{key:l[0],type:"button","aria-pressed":lang===l[0],onClick:()=>setLang(l[0]),lang:l[2]},l[1]))),
+    view==="site"?h("button",{type:"button",className:"adm-btn",onClick:goAdmin,"aria-label":t.adm.loginTitle},h(Icon,{name:"lock",color:"#1456D8",size:18}),h("span",null,t.adm.admin)):null));
+
+  /* hero */
+  const hero=h("div",{className:"hero"},h("div",{className:"wrap"},
+    h("div",null,
+      h("div",{className:"kicker"},h(Icon,{name:"pin",color:"#CFE0FF",size:18}),t.kicker),
+      h("h1",null,t.heroTitle),
+      h("p",{className:"lead"},t.heroText),
+      h("div",{className:"hero-cta"},
+        h("button",{type:"button",className:"btn btn-primary",onClick:()=>scrollToId("booking")},t.ctaBook),
+        h("a",{className:"btn btn-ghost",href:waLink(t.waGeneral),target:"_blank",rel:"noopener noreferrer"},h(Icon,{name:"chat",color:"#fff",size:20}),t.ctaWa))),
+    h("div",{className:"facts"},t.facts.map((f,i)=>h("div",{key:i},h(Icon,{name:"check",color:"#9CC0FF",size:20}),h("span",null,f))))));
+
+  /* services */
+  const services=h("section",{id:"services",className:"band"},h("div",{className:"wrap"},
+    h("div",{className:"sec-h"},h("h2",null,t.svcTitle),h("p",null,t.svcSub)),
+    h("div",{className:"grid"},
+      SERVICES.map(s=>h("button",{key:s.id,type:"button",className:"card",onClick:()=>pickService(s.id)},
+        h("div",{className:"ico"},h(Icon,{name:s.icon,size:26})),
+        h("h3",null,s[lang]),
+        h("p",null,s[{en:"dEn",am:"dAm",ti:"dTi"}[lang]]),
+        h("span",{className:"go"},t.tapGo+" →"))),
+      h("a",{className:"card cta",href:waLink(t.waGeneral),target:"_blank",rel:"noopener noreferrer"},
+        h("div",{className:"ico"},h(Icon,{name:"other",color:"#fff",size:26})),
+        h("h3",null,t.otherTitle),
+        h("p",null,t.otherText),
+        h("span",{className:"go",style:{color:"#fff"}},t.waBtn+" →")))));
+
+  /* options */
+  const opt=(key,data,icon)=>h("div",{className:"opt","data-on":form.repair===key},
+    h("div",{className:"top"},
+      h("div",{className:"ico"},h(Icon,{name:icon,size:26})),
+      form.repair===key?h("span",{className:"badge"},t.selected):null),
+    h("h3",null,data.t),h("p",null,data.d),
+    h("button",{type:"button",className:"btn "+(form.repair===key?"btn-blue":"btn-line"),onClick:()=>pickRepair(key)},data.b));
+  const options=h("section",{id:"options",className:"band alt"},h("div",{className:"wrap"},
+    h("div",{className:"sec-h"},h("h2",null,t.optTitle),h("p",null,t.optSub)),
+    h("div",{className:"opts"},opt("home",t.home,"pin"),opt("workshop",t.shop,"wrench")),
+    h("div",{className:"steps"},t.steps.map((s,i)=>h("div",{className:"step",key:i},h("b",null,i+1),h("span",null,s))))));
+
+  /* booking form */
+  const fld=(k,label,control,full)=>h("div",{className:"fld"+(full?" full":"")},
+    h("label",{htmlFor:"f-"+k},label),control,
+    errors[k]?h("div",{className:"msg",id:"e-"+k,role:"alert"},t.err[errors[k]]):null);
+  const common=k=>({id:"f-"+k,className:"inp",value:form[k],maxLength:LIM[k],onChange:ev=>set(k,ev.target.value),"aria-invalid":errors[k]?"true":"false","aria-describedby":errors[k]?"e-"+k:undefined});
+
+  const formEl=h("form",{className:"form",onSubmit:onSubmit,noValidate:true},
+    backend.mode!=="loading"&&!savable?h("div",{className:"info full"},t.bk.noDb):null,
+    fld("name",t.f.name,h("input",Object.assign(common("name"),{type:"text",autoComplete:"name",placeholder:t.ph.name}))),
+    fld("phone",t.f.phone,h("input",Object.assign(common("phone"),{type:"tel",inputMode:"tel",autoComplete:"tel",placeholder:t.ph.phone}))),
+    fld("device",t.f.device,h("select",{id:"f-device",className:"inp",value:form.device,onChange:ev=>set("device",ev.target.value),"aria-invalid":errors.device?"true":"false"},
+      h("option",{value:""},t.choose),
+      SERVICES.map(s=>h("option",{key:s.id,value:s.id},s[lang])),
+      h("option",{value:"other"},t.other))),
+    fld("brand",t.f.brand,h("input",Object.assign(common("brand"),{type:"text",placeholder:t.ph.brand}))),
+    fld("model",t.f.model,h("input",Object.assign(common("model"),{type:"text",placeholder:t.ph.model})),true),
+    h("div",{className:"fld full"},
+      h("span",{className:"lbl",id:"repair-l"},t.f.repair),
+      h("div",{className:"seg",role:"radiogroup","aria-labelledby":"repair-l"},
+        [["home",t.home.t],["workshop",t.shop.t]].map(r=>h("label",{key:r[0]},
+          h("input",{type:"radio",name:"repair",id:"f-repair-"+r[0],value:r[0],checked:form.repair===r[0],onChange:()=>set("repair",r[0])}),r[1])))),
+    fld("date",t.f.date,h("input",Object.assign(common("date"),{type:"date",min:today}))),
+    fld("time",t.f.time,h("input",Object.assign(common("time"),{type:"time"}))),
+    fld("problem",t.f.problem,h("textarea",Object.assign(common("problem"),{placeholder:t.ph.problem})),true),
+    h("div",{className:"hp","aria-hidden":"true"},h("input",{type:"text",name:"company_site",tabIndex:-1,autoComplete:"off",value:form.hp,onChange:ev=>set("hp",ev.target.value)})),
+    fail?h("div",{className:"full alert",role:"alert"},
+      h("strong",null,t.bk.failTitle),h("span",null,t.bk.failText),
+      h("a",{className:"btn btn-wa sm",href:waLink(message()),target:"_blank",rel:"noopener noreferrer"},h(Icon,{name:"chat",color:"#fff",size:18}),t.send)):null,
+    h("div",{className:"full"},h("button",{type:"submit",className:"btn btn-blue",disabled:saving,style:{width:"100%"}},saving?t.bk.sending:(savable?t.bk.submitSave:t.submit))));
+
+  const rows=[[t.f.name,form.name],[t.f.phone,form.phone],[t.f.device,svcName(form.device)],[t.f.brand,form.brand],[t.f.model,form.model],
+    [t.f.repair,form.repair==="home"?t.home.t:t.shop.t],[t.f.date,form.date],[t.f.time,form.time],[t.f.problem,form.problem]];
+  const dl=h("dl",{className:"sum"},rows.map((r,i)=>h("div",{key:i},h("dt",null,r[0]),h("dd",null,r[1]))));
+  const waBtn=label=>h("a",{className:"btn btn-wa",href:waLink(message()),target:"_blank",rel:"noopener noreferrer"},h(Icon,{name:"chat",color:"#fff",size:20}),label);
+
+  const summary=h("div",null,
+    h("h3",{style:{fontSize:22}},t.sumTitle),
+    h("p",{className:"note"},t.sumText),
+    dl,
+    h("div",{className:"row"},waBtn(t.send),h("button",{type:"button",className:"btn btn-line",onClick:()=>setDone(false)},t.edit)));
+  const savedView=h("div",null,
+    h("h3",{style:{fontSize:22}},t.bk.okTitle),
+    h("p",{className:"note"},t.bk.okText),
+    h("div",{style:{marginTop:16}},h("div",{style:{fontWeight:600,fontSize:14,color:"var(--navy)"}},t.bk.ref),h("div",{className:"ref"},saved?saved.ref:"")),
+    dl,
+    h("div",{className:"row"},waBtn(t.bk.okWa),h("button",{type:"button",className:"btn btn-line",onClick:newRequest},t.bk.newReq)));
+
+  const booking=h("section",{id:"booking",className:"band"},h("div",{className:"wrap",style:{maxWidth:860}},
+    h("div",{className:"sec-h"},h("h2",null,t.formTitle),h("p",null,t.formSub)),
+    h("div",{className:"book"},done?(saved?savedView:summary):formEl)));
+
+  /* contact */
+  const contact=h("section",{id:"contact",className:"band alt"},h("div",{className:"wrap"},
+    h("div",{className:"sec-h"},h("h2",null,t.contactTitle)),
+    h("div",{className:"contact"},
+      h("div",{className:"ci"},h("div",{className:"ico"},h(Icon,{name:"pin",size:24})),
+        h("div",null,h("small",null,t.loc),h("strong",null,t.locV))),
+      h("div",{className:"ci"},h("div",{className:"ico"},h(Icon,{name:"chat",size:24})),
+        h("div",null,h("small",null,t.wa),h("strong",null,WA_DISPLAY),
+          h("a",{className:"btn btn-wa",href:waLink(t.waGeneral),target:"_blank",rel:"noopener noreferrer"},t.waBtn))))));
+
+  const footer=h("footer",{className:"ftr"},h("div",{className:"wrap"},
+    h("span",null,t.footer),
+    view==="site"?h("button",{type:"button",className:"ftr-link",onClick:goAdmin},h(Icon,{name:"lock",color:"#CFE0FF",size:16}),t.adm.admin):null));
+  const fab=h("a",{className:"fab",href:waLink(t.waGeneral),target:"_blank",rel:"noopener noreferrer","aria-label":t.ctaWa},h(Icon,{name:"chat",color:"#fff",size:24}),h("span",null,"WhatsApp"));
+  const toastEl=toastMsg?h("div",{className:"toast"+(toastMsg.bad?" bad":""),role:"status"},toastMsg.msg):null;
+
+  const main=view==="admin"
+    ?h("main",null,h("section",{className:"band",style:{minHeight:"60vh"}},h("div",{className:"wrap"},h(AdminView,{backend:backend,t:t,lang:lang,onExit:goSite,toast:toast}))))
+    :h("main",null,hero,services,options,booking,contact);
+
+  return h(React.Fragment,null,header,main,footer,view==="site"?fab:null,toastEl);
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(h(App));
+})();
+</script>
+
+</body>
+</html>
