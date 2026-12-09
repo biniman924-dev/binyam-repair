@@ -1,0 +1,20 @@
+
+{
+  "name": "Binyam Electronics and IT Repair Center",
+  "short_name": "Binyam Repair",
+  "description": "Electronics and IT Repair Services",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#123b65",
+  "icons": [
+    {
+      "src": "binyam-app-icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
