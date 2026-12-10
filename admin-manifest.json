@@ -1,0 +1,21 @@
+
+{
+  "id": "./admin.html",
+  "name": "Binyam Admin",
+  "short_name": "Binyam Admin",
+  "description": "Binyam Electronics Admin Dashboard",
+  "start_url": "./index.html#admin",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#123b65",
+  "icons": [
+    {
+      "src": "binyam-app-icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
